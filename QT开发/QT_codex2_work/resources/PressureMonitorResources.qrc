@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/splash">
+        <file alias="H.jpg">splash/H.jpg</file>
+        <file alias="L.jpg">splash/L.jpg</file>
+        <file alias="s.jpg">splash/s.jpg</file>
+    </qresource>
+</RCC>

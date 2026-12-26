@@ -1,0 +1,36 @@
+# ---- Qt / 编译产物 ----
+*.o
+*.obj
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+Makefile
+Makefile.*
+.qmake.stash
+*.pro.user
+qmake.stash
+build-*/
+
+# ---- 树莓派上编译出的可执行文件（架构相关，不入库）----
+QT开发/QT_codex1_remote/PressureMonitor
+
+# ---- 阶段性补丁包 / 打包文件 ----
+*.tar
+*.tar.gz
+*.zip
+
+# ---- 运行日志 ----
+*.log
+*.err
+
+# ---- 文档渲染中间产物（可由脚本重新生成）----
+QT开发/QT_codex2_work/test_artifacts/manual_v03/visual_check/
+
+# ---- 备份、编辑器与系统文件 ----
+*.bak
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

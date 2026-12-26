@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数字压力表工程技术介绍 | 新手版</title>
+  <style>
+    :root {
+      --ink: #29454d; --muted: #617d84; --brand: #4a7884; --brand-2: #6098a6;
+      --pale: #eaf5f7; --pale-2: #f4fafb; --gold: #b1893e; --line: #cfe1e5;
+      --white: #fff; --shadow: 0 18px 50px rgba(54, 95, 105, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: #f6fbfc; font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; line-height: 1.72; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: #245967; text-decoration: underline; }
+    .topline { height: 5px; background: var(--brand); }
+    .hero { min-height: 520px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.72) 54%, rgba(255,255,255,.90)), url("数字压力表工程技术介绍_assets/mountain.jpeg") center bottom / cover no-repeat; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; padding: 34px 28px 74px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logos { display: flex; align-items: center; gap: 18px; }
+    .logos img { object-fit: contain; background: rgba(255,255,255,.75); border-radius: 6px; padding: 5px; }
+    .logos .school { width: 188px; height: 48px; }
+    .logos .const { width: 180px; height: 48px; }
+    .kicker { color: var(--brand-2); font-size: 14px; letter-spacing: 2px; }
+    .hero h1 { margin: 74px 0 12px; max-width: 850px; color: var(--brand); font-size: clamp(36px, 5vw, 68px); line-height: 1.18; font-weight: 800; }
+    .hero .lead { max-width: 760px; margin: 0; color: #517680; font-size: 20px; }
+    .hero-meta { margin-top: 42px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-meta span { padding: 7px 16px; border: 1px solid rgba(74,120,132,.36); border-radius: 999px; background: rgba(255,255,255,.68); color: var(--brand); font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 34px; max-width: 1180px; margin: 0 auto; padding: 34px 28px 80px; }
+    .toc { position: sticky; top: 20px; align-self: start; padding: 18px 0; }
+    .toc strong { display: block; margin-bottom: 12px; color: var(--brand); font-size: 17px; }
+    .toc a { display: block; padding: 5px 10px; border-left: 2px solid transparent; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .toc a:hover, .toc a.active { border-left-color: var(--brand); background: var(--pale); color: var(--brand); text-decoration: none; }
+    .search { width: 100%; margin: 14px 0 20px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 5px; outline: none; background: #fff; color: var(--ink); }
+    .search:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(96,152,166,.14); }
+    main { min-width: 0; }
+    section { scroll-margin-top: 24px; margin-bottom: 62px; }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .section-number { color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+    h2 { margin: 0 0 8px; color: var(--brand); font-size: 30px; line-height: 1.28; }
+    h3 { margin: 0 0 8px; color: var(--brand); font-size: 20px; line-height: 1.35; }
+    p { margin: 9px 0; }
+    .lede { margin-top: 0; color: var(--muted); font-size: 17px; }
+    .band { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.90); box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .tile { padding: 18px; border-top: 3px solid var(--brand-2); background: var(--pale-2); }
+    .tile.gold { border-top-color: var(--gold); }
+    .tile img.icon { width: 92px; height: 74px; object-fit: contain; margin-bottom: 6px; }
+    .tile ul, .band ul { margin: 8px 0 0; padding-left: 20px; }
+    .tile li, .band li { margin: 3px 0; }
+    .diagram { display: block; width: 100%; max-height: 430px; object-fit: contain; padding: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.92); }
+    .caption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .callout { margin: 16px 0; padding: 15px 18px; border-left: 4px solid var(--gold); background: #fff9ec; }
+    .callout strong { color: #7d632d; }
+    .code { overflow-x: auto; margin: 14px 0; padding: 16px 18px; border-radius: 6px; background: #17343d; color: #e9fbfd; font: 14px/1.65 Consolas, "Courier New", monospace; white-space: pre; }
+    code { padding: 2px 5px; border-radius: 3px; background: var(--pale); color: #2f626e; font: .93em Consolas, "Courier New", monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; background: #fff; font-size: 14px; }
+    th, td { padding: 10px 11px; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: var(--pale); color: var(--brand); font-weight: 700; }
+    tr:nth-child(even) td { background: #fbfefe; }
+    details { margin: 11px 0; border: 1px solid var(--line); background: #fff; }
+    summary { cursor: pointer; padding: 11px 14px; color: var(--brand); font-weight: 700; }
+    details > div { padding: 0 14px 13px; }
+    .flow-list { counter-reset: flow; list-style: none; margin: 0; padding: 0; }
+    .flow-list li { counter-increment: flow; position: relative; padding: 9px 0 9px 45px; border-bottom: 1px dashed var(--line); }
+    .flow-list li::before { content: counter(flow); position: absolute; left: 0; top: 7px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; text-align: center; line-height: 28px; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .footer { padding: 30px 28px 46px; background: #eaf5f7; color: var(--muted); }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer img { height: 33px; width: auto; object-fit: contain; margin-left: 8px; }
+    .hidden { display: none !important; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .toc { position: static; padding: 0; } .toc nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .hero-inner { padding: 24px 18px 52px; } .logos .school { width: 145px; height: 38px; } .logos .const { width: 130px; height: 38px; } .hero h1 { margin-top: 50px; font-size: 38px; } .hero .lead { font-size: 16px; } .layout { padding: 26px 18px 56px; } .grid-2 { grid-template-columns: 1fr; } .band { padding: 17px; } h2 { font-size: 26px; } table { display: block; overflow-x: auto; } .footer-inner { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="hero"><div class="hero-inner">
+    <div class="brand-row"><div class="kicker">工程技术介绍 / BEGINNER EDITION</div><div class="logos"><img class="school" src="数字压力表工程技术介绍_assets/school-logo.png" alt="中国计量大学"><img class="const" src="数字压力表工程技术介绍_assets/const-logo.png" alt="ConST 康斯特"></div></div>
+    <h1>数字压力表工程技术介绍</h1>
+    <p class="lead">从 ConST-EDU 温压一体传感器，到 AD7124-8 采样、STM32 算法、LCD 显示、CAT24C256 存储和树莓派串口通信。</p>
+    <div class="hero-meta"><span>STM32F103</span><span>AD7124-8 24 bit ADC</span><span>0～600 kPa 有效标定范围</span><span>UART1 + UART2</span></div>
+  </div></header>
+  <div class="layout">
+    <aside class="toc"><strong>阅读导航</strong><input class="search" id="search" type="search" placeholder="搜索：寄存器 / 滤波 / UART"><nav>
+      <a href="#overview">01 工程全貌</a><a href="#hardware">02 硬件地图</a><a href="#ad7124">03 AD7124 配置</a><a href="#channels">03A 两路通道</a><a href="#conversion">04 码值到压力</a><a href="#filter">05 滤波链路</a><a href="#fit">06 拟合与校正</a><a href="#calibration">07 正反程标定</a><a href="#storage">08 EEPROM 存储</a><a href="#protocol">09 串口协议</a><a href="#ui">10 LCD 与菜单</a><a href="#debug">11 新手调试</a>
+    </nav></aside>
+    <main id="content">
+      <section id="overview" data-search="工程全貌 信号链 学习路线"><div class="section-head"><span class="section-number">01</span><h2>先把工程看成一条信号链</h2></div><p class="lede">理解这条链，比先读几千行代码更重要：每个模块只负责一类问题，最终在主循环里汇合。</p><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/signal-chain.svg" alt="压力表信号链"><p class="caption">压力和温度共用 AD7124 的多通道转换结果；STM32 只在识别到对应通道状态后进入相应的软件路径。</p></div><div class="grid-2" style="margin-top:18px"><div class="tile"><h3>新手先回答三个问题</h3><ul><li>ADC 读到的 24 位数，如何变成电压？</li><li>电压为什么还要经过滤波和校正？</li><li>最终数据如何可靠地给屏幕和树莓派？</li></ul></div><div class="tile gold"><h3>阅读顺序</h3><ul><li>先看硬件通道和寄存器值。</li><li>再看码值换算、滤波、拟合。</li><li>最后看标定、存储、协议和调试。</li></ul></div></div></section>
+      <section id="hardware" data-search="硬件 STM32 传感器 AD7124 PT100 CAT24C256 LCD"><div class="section-head"><span class="section-number">02</span><h2>硬件地图：每个器件解决一个问题</h2></div><div class="grid-3"><div class="tile"><img class="icon" src="数字压力表工程技术介绍_assets/sensor.png" alt="压力传感器"><h3>ConST-EDU 传感器</h3><p>把压力和温度变化变成可测的电信号。压力通道的电压随压力变化，是最终拟合的输入。</p></div><div class="tile"><img class="icon" src="数字压力表工程技术介绍_assets/ad7124.png" alt="AD7124 芯片"><h3>AD7124-8</h3><p>24 位低噪声 Σ-Δ ADC，负责多通道转换、增益、参考和片内数字滤波。</p></div><div class="tile"><img class="icon" src="数字压力表工程技术介绍_assets/stm32.png" alt="STM32 芯片"><h3>STM32F103</h3><p>驱动 SPI、读取 DRDY/状态、执行滤波和校正、驱动 LCD、维护 UART 和菜单状态机。</p></div><div class="tile"><h3>PT100</h3><p>温度通道使用外部参考和增益 16，再由电阻模型换算温度。当前源码保留了软件偏移入口。</p></div><div class="tile"><h3>CAT24C256</h3><p>这是 I2C 非易失 EEPROM，保存设置和标定表，不是高速采样缓存。它不能替代 RAM 滤波窗口。</p></div><div class="tile"><h3>LS027B7DH01 + UART</h3><p>Sharp Memory LCD 负责本地显示；UART1 给树莓派，UART2 给标定助手，两个用途分开。</p></div></div></section>
+      <section id="ad7124" data-search="AD7124 寄存器 SPI CHANNEL CONFIG FILTER ADC_CONTROL 模式3"><div class="section-head"><span class="section-number">03</span><h2>AD7124 寄存器：先把“怎么写”弄明白</h2></div><p class="lede">AD7124 的寄存器配置本质是：SPI 命令字选择地址，然后按寄存器宽度发送数据。写值前先确认地址、字节数和位域含义。</p><div class="grid-2"><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/spi-register.svg" alt="AD7124 SPI寄存器写入时序"></div><div class="band"><h3>固件中的 SPI 约束</h3><ul><li>SPI Mode 3：<code>CPOL=1</code>、<code>CPHA=1</code>。</li><li>8 bit、MSB first、软件片选。</li><li>当前预分频 128，优先保证稳定。</li><li>复位时提供超过 64 个 SCK，再等待约 50 ms。</li></ul><details><summary>命令字如何计算？</summary><div><p>写寄存器使用“写标志 + 地址”，读寄存器使用“读标志 + 地址”。代码中对应 <code>AD7124_Cmd_Write</code>、<code>AD7124_Cmd_Read</code> 和寄存器宏。不要直接把寄存器数据当成命令字发送。</p></div></details><details><summary>为什么要按寄存器宽度发 2 或 3 个字节？</summary><div><p>CHANNEL、CONFIG 等寄存器是 16 位，FILTER、ADC_CONTROL 等寄存器是 24 位。发送少一个字节会造成后续 SPI 帧错位，表现为读数乱跳或通道状态不对。</p></div></details></div></div><table><thead><tr><th>寄存器</th><th>当前工程值</th><th>作用</th><th>读代码时看什么</th></tr></thead><tbody><tr><td>ADC_CONTROL</td><td><code>0x04C0</code></td><td>连续转换、状态配置和功耗相关控制</td><td>确认转换模式与状态字节是否随数据返回</td></tr><tr><td>CHANNEL_6</td><td><code>0x81AC</code></td><td>压力通道，AIN13+ / AIN12-，setup 0</td><td>DATA 状态必须识别为 CH6 才进入压力路径</td></tr><tr><td>CONFIG_0</td><td><code>0x09E6</code></td><td>压力 setup，外部参考、增益 1</td><td>参考源和增益决定码值如何换算电压</td></tr><tr><td>FILTER_0</td><td><code>0xEA0018</code></td><td>SINC3 + post filter，压力约 20 SPS</td><td>低速换稳定度，同时抑制 50/60 Hz</td></tr></tbody></table></section>
+      <section id="channels" data-search="CHANNEL_6 CONFIG_0 FILTER_0 压力通道 PT100 CHANNEL_2 CONFIG_1 FILTER_1"><div class="section-head"><span class="section-number">03A</span><h2>两路通道为什么要分别配置</h2></div><div class="grid-2"><div class="band"><h3>压力通道：CH6</h3><img class="diagram" src="数字压力表工程技术介绍_assets/pressure-registers.svg" alt="压力通道寄存器配置"><p>压力通道的核心是量到传感器差分电压。setup 0 使用增益 1，避免高量程输入被不必要地放大；FILTER_0 选择更慢但更稳的压力采样路径。</p></div><div class="band"><h3>温度通道：CH2 + PT100</h3><img class="diagram" src="数字压力表工程技术介绍_assets/pt100-registers.svg" alt="PT100通道寄存器配置"><p>PT100 电阻信号较小，setup 1 使用增益 16，并通过外部参考测量。代码用状态字节区分 CH2 与 CH6，不能把两路数据混在一起。</p></div></div><div class="callout"><strong>排查口诀：</strong>先看 ADC 状态字节，再看通道号；先确认通道和 setup，再讨论算法。若 CH2/CH6 识别错，后面的滤波、拟合和显示都会“看似有数但逻辑错误”。</div></section>
+      <section id="conversion" data-search="24位源码 Data 原始码 电压 PT100 电阻 压力换算"><div class="section-head"><span class="section-number">04</span><h2>从 24 位源码到压力：中间不能跳步</h2></div><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/code-conversion.svg" alt="24位ADC源码转换为压力流程"></div><div class="grid-2" style="margin-top:18px"><div class="band"><h3>压力通道</h3><pre class="code">raw = Data &amp; 0x00FFFFFF
+signedCode = raw - 0x800000
+voltage = signedCode / 0x800000 * 2.5
+voltage -= zero_point_voltage
+pressurePa = CalibrationTable_Transform(voltage)
+pressureKPa = pressurePa / 1000</pre><p>这里的 <code>0x800000</code> 是双极性编码的中点。若把 24 位数当成无符号数，零点和压力方向都会解释错误。</p></div><div class="band"><h3>PT100 通道</h3><pre class="code">signedCode = raw - 0x800000
+resistance = signedCode / 8388607
+              * 3500 / 16
+temperature = PT100_model(resistance)
+              + PT100_SOFTWARE_OFFSET_C</pre><p>当前源码里的 <code>PT100_SOFTWARE_OFFSET_C</code> 仍是 0.0 ℃。要做软件温度补偿，应先用可靠温度点测出固定偏差，再写入或标定出温度相关补偿。</p></div></div></section>
+      <section id="filter" data-search="滤波 SINC3 post filter 20 SPS 50 60 Hz IIR 均值 截尾 自适应"><div class="section-head"><span class="section-number">05</span><h2>滤波是两层：AD7124 先稳，STM32 再调响应</h2></div><p class="lede">片内数字滤波负责转换器层面的噪声和工频抑制；固件滤波负责仪表“看起来稳不稳、变化时跟不跟手”。两层用途不同，不能只靠 EEPROM 做缓存。</p><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/ad-filter.svg" alt="AD7124片内数字滤波链路"></div><div class="grid-2" style="margin-top:18px"><div class="band"><h3>片内滤波参数</h3><ul><li>压力：<code>FILTER_0=0xEA0018</code>，SINC3 加 post filter，约 20 SPS。</li><li>当前配置目标是较强的 50/60 Hz 同时抑制和低噪声。</li><li>PT100：<code>FILTER_1=0xA00018</code>，fast SINC3 + SINC1，约 44 SPS。</li><li>提高 SPS 会改善响应，但通常会牺牲部分噪声表现。</li></ul></div><div class="band"><h3>为什么 CAT24C256 不能做实时滤波</h3><p>CAT24C256 是 I2C EEPROM，写周期和带宽都不适合每个 ADC 样本都写入。当前正确分工是：</p><ul><li>RAM 数组保存 15 点历史。</li><li>AD7124 先完成片内数字滤波。</li><li>EEPROM 只保存设置、标定点和 CRC。</li></ul></div></div><div class="band" style="margin-top:18px"><img class="diagram" src="数字压力表工程技术介绍_assets/software-filter.svg" alt="STM32软件滤波流程"><h3 style="margin-top:16px">当前固件的三种软件模式</h3><table><thead><tr><th>模式</th><th>做法</th><th>特点</th></tr></thead><tbody><tr><td>MEAN</td><td>15 点滑动平均</td><td>最直观，抑制随机噪声，但会拖慢阶跃响应</td></tr><tr><td>TRIMMED</td><td>排序后去掉 3 个最高和 3 个最低</td><td>对偶发毛刺更稳，不会被极端样本拉偏</td></tr><tr><td>IIR_LOWPass</td><td>截尾候选值 + 自适应 IIR</td><td>稳定时使用 0.03/0.035，运动时 0.18/0.45，连续趋势确认后用 0.72 快速跟踪</td></tr></tbody></table></div></section>
+      <section id="fit" data-search="拟合 分段线性 二次 三次 最小二乘 单调性 校正模型"><div class="section-head"><span class="section-number">06</span><h2>拟合不是越复杂越好，而是要可验证</h2></div><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/correction-models.svg" alt="三种压力校正模型"></div><div class="grid-3" style="margin-top:18px"><div class="tile"><img class="diagram" src="数字压力表工程技术介绍_assets/model-piecewise.svg" alt="分段线性模型"><h3>0 / 分段线性</h3><p>七点之间逐段插值，超出首尾点时使用首段/末段外推。局部误差容易定位，是默认模型。</p></div><div class="tile"><img class="diagram" src="数字压力表工程技术介绍_assets/model-quadratic.svg" alt="二次拟合模型"><h3>1 / 二次最小二乘</h3><p>用七个点求全局二次模型。表达曲率的能力更强，但要看实际点位是否适合全局近似。</p></div><div class="tile gold"><img class="diagram" src="数字压力表工程技术介绍_assets/model-cubic.svg" alt="三次拟合模型"><h3>2 / 三次最小二乘</h3><p>表达能力最强，也最容易在端点或区间外出现不合理趋势，因此必须经过单调性和有限值检查。</p></div></div><div class="grid-2" style="margin-top:18px"><div class="band"><h3>分段线性实际怎么计算</h3><img class="diagram" src="数字压力表工程技术介绍_assets/piecewise.svg" alt="分段线性插值流程"></div><div class="band"><h3>多项式实际怎么求</h3><img class="diagram" src="数字压力表工程技术介绍_assets/polyfit.svg" alt="多项式最小二乘求解流程"></div></div><div class="callout"><strong>当前代码的安全边界：</strong>多项式使用中心化/归一化电压，先解系数，再扫描量程检查是否有限、是否单调递增。验证失败时不启用该模型，避免“数学上能算，物理上反了”。</div></section>
+      <section id="calibration" data-search="标定 正程 反程 0 100 200 300 400 500 600 kPa 自动采集 检定 稳定性"><div class="section-head"><span class="section-number">07</span><h2>七点正反程标定：让仪器去看齐标准器</h2></div><p class="lede">标准器给出目标压力，仪器只调整自己的显示和校正模型。不是拿标准器去适应仪器。</p><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/calibration-cycle.svg" alt="0到600kPa正程和反程标定点序列"></div><div class="grid-2" style="margin-top:18px"><div class="band"><h3>每个点做什么</h3><ol class="flow-list"><li>标准器稳定在目标点。</li><li>STM32 收集 20 个压力电压样本。</li><li>按电压极差判断稳定，去掉最高 2 个和最低 2 个后求平均。</li><li>记录电压、标准压力和当前温度。</li><li>正程完成后反程按相反顺序再做一次。</li></ol></div><div class="band"><h3>最后保存什么</h3><ul><li>正、反程同一点的电压、压力、温度分别平均。</li><li>得到 7 个最终标定点：0、100、200、300、400、500、600 kPa。</li><li>按当前校正算法重建二次/三次模型。</li><li>记录写入 EEPROM，并用 CRC16-CCITT-FALSE 校验。</li></ul><div class="callout"><strong>注意：</strong>标定记录里的温度目前已保存，但压力插值本身仍主要按电压查表。若要真正满足温度补偿指标，还需要建立温度系数或多温度点模型。</div></div></div><div class="band" style="margin-top:18px"><img class="diagram" src="数字压力表工程技术介绍_assets/auto-cal.svg" alt="UART2自动标定助手流程"><h3 style="margin-top:16px">上位机自动标定与检定的区别</h3><p>标定：由标准器给出七个目标点，完成正程和反程后更新仪器系数；检定：系数固定，自动等待稳定并把测量值写入检定表。两者都可以通过 UART2 由助手驱动，但结果含义不同。</p></div></section>
+      <section id="storage" data-search="CAT24C256 EEPROM 设置 标定表 CRC CAL7 94字节"><div class="section-head"><span class="section-number">08</span><h2>EEPROM：保存“配置和知识”，不保存实时波形</h2></div><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/eeprom-map.svg" alt="CAT24C256 EEPROM地址分区"></div><table><thead><tr><th>地址</th><th>长度</th><th>内容</th><th>作用</th></tr></thead><tbody><tr><td><code>0x0000</code></td><td>16 B</td><td>设置记录</td><td>滤波开关、滤波模式、校正算法、显示位数、标定步长等</td></tr><tr><td><code>0x0010~0x003F</code></td><td>预留</td><td>空闲空间</td><td>给后续版本扩展</td></tr><tr><td><code>0x0040</code></td><td>94 B</td><td><code>CAL7</code>、版本、7 点 voltage/pressure/temperature、CRC</td><td>上电加载标定表，校验失败则回到默认/无效状态</td></tr></tbody></table><div class="callout"><strong>为什么要有 CRC：</strong>掉电、写入中断或 I2C 噪声可能造成记录损坏。签名和版本解决“是不是这类数据”，CRC 解决“内容有没有变坏”。</div></section>
+      <section id="protocol" data-search="UART1 UART2 树莓派 CCITT-FALSE ASCII @P CRC16 CAL START STATUS SET CAP"><div class="section-head"><span class="section-number">09</span><h2>串口协议：UART1 给数据，UART2 做标定</h2></div><div class="grid-2"><div class="band"><h3>UART1：树莓派压力数据</h3><img class="diagram" src="数字压力表工程技术介绍_assets/uart1-frame.svg" alt="UART1压力数据帧格式"><pre class="code">@P,123.4567,kPa,000001,00*ABCD\r\n</pre><ul><li><code>@</code> 是帧头，<code>\r\n</code> 是帧尾。</li><li>压力固定 4 位小数，序号固定 6 位递增。</li><li>CRC 只计算 <code>P,...,00</code> 这段 payload，不含 <code>@</code> 和 <code>*</code>。</li><li>CRC16-FALSE：初值 <code>0xFFFF</code>，多项式 <code>0x1021</code>，高位先算。</li></ul></div><div class="band"><h3>UART2：标定助手</h3><img class="diagram" src="数字压力表工程技术介绍_assets/uart2-commands.svg" alt="UART2标定命令流程"><pre class="code">CAL,START
+CAL,STATUS
+CAL,SET,&lt;kPa&gt;
+CAL,CAP,&lt;kPa&gt;
+CAL,ALGO,&lt;0-2&gt;
+CAL,DIGITS,&lt;2-6&gt;
+CAL,CANCEL</pre><p>上位机收到 <code>@CAL,READY,115200</code> 后再开始工作。<code>CAL,SET</code> 设置当前标准点，<code>CAL,CAP</code> 请求稳定采样并记录。</p></div></div><details><summary>树莓派端校验实现要点</summary><div><p>先按 <code>\r\n</code> 切帧，再检查首字符、星号位置和 4 位十六进制 CRC。校验通过后再解析逗号字段。不要用“读到多少字节就当一帧”的方式，否则串口分包和粘包都会造成误判。</p></div></details></section>
+      <section id="ui" data-search="LCD LS027B7DH01 菜单 FILTER MODE CORRECTION DISPLAY_DIGITS STEP ZERO_ADJUST 状态机"><div class="section-head"><span class="section-number">10</span><h2>LCD 和菜单：显示层不应该改坏采样层</h2></div><div class="grid-2"><div class="band"><img class="diagram" src="数字压力表工程技术介绍_assets/ui-state.svg" alt="LCD菜单状态机"><h3 style="margin-top:16px">四个主要界面状态</h3><ul><li><code>UI_MEASUREMENT</code>：正常显示压力、温度、电压。</li><li><code>UI_SETTINGS</code>：滤波、算法、位数、步长和零点。</li><li><code>UI_CALIBRATION</code>：手动调整示数。</li><li><code>UI_TABLE_CALIBRATION</code>：七点正反程采集。</li></ul></div><div class="band"><h3>按键菜单的正确心智模型</h3><ol class="flow-list"><li>先移动“选中项”，选中项不等于正在修改的值。</li><li>进入后只修改当前项目，例如 FILTER、MODE、ALGO、DIGITS。</li><li>调整后刷新屏幕，同时保存设置到 EEPROM。</li><li>退出菜单后回到测量状态，采样循环继续运行。</li></ol><div class="callout"><strong>常见 bug：</strong>如果“可选项会变，但可变项一直是 FILTER”，通常是 selected index 只更新了显示，没有在修改分支使用同一个枚举值。</div></div></div><div class="band" style="margin-top:18px"><h3>主循环每次做的事</h3><pre class="code">HostCommunication_Process();
+HostPressure_SendService();
+CalibrationAssistant_Process();
+ProcessUserInterface();
+AD7124_WaitReady();
+Data = AD7124_SPI_Read_AD_With_Status(&amp;DATA_STATUS);
+if channel == PT100: update temperature;
+if channel == pressure: filter -&gt; correct -&gt; display/send;</pre></div></section>
+      <section id="debug" data-search="调试 新手 问题排查 读数反向 花屏 跳动 响应慢"><div class="section-head"><span class="section-number">11</span><h2>新手调试路线：先硬件、再数据、最后算法</h2></div><div class="grid-3"><div class="tile"><h3>第一层：通信与器件</h3><ul><li>读 AD7124 ID，确认 SPI Mode 3。</li><li>检查 CS、SCK、MOSI、MISO 波形。</li><li>确认复位时钟数大于 64。</li><li>确认 CAT24C256 的 I2C 地址和写后等待。</li></ul></div><div class="tile"><h3>第二层：原始数据</h3><ul><li>串口打印 24 位 Data 和状态字节。</li><li>先验证 CH2/CH6 是否交替正确。</li><li>用公式手算一个电压点。</li><li>确认压力方向和零点中点没有反。</li></ul></div><div class="tile gold"><h3>第三层：算法显示</h3><ul><li>先关闭软件滤波看原始趋势。</li><li>再比较均值、截尾均值和 IIR。</li><li>最后切换校正模型，检查单调性。</li><li>显示位数增加不等于真实分辨率增加。</li></ul></div></div><div class="band" style="margin-top:18px"><h3>几个现象对应的优先检查点</h3><table><thead><tr><th>现象</th><th>优先检查</th><th>不要先做什么</th></tr></thead><tbody><tr><td>加压数值变小</td><td>差分输入极性、AIN+ / AIN-、电压到压力斜率</td><td>不要先把结果乘以 -1；先确认原始电压方向</td></tr><tr><td>整数稳定，小数跳</td><td>AD7124 SPS/filter、窗口极差、IIR alpha、显示位数</td><td>不要只把小数截掉，否则问题仍在</td></tr><tr><td>拿起板子读数乱飘</td><td>线缆应力、传感器机械扰动、PT100 接触、参考源稳定</td><td>不要把所有漂移都归因于软件滤波</td></tr><tr><td>屏幕花屏</td><td>LS027 的 SPI 模式、EXTCOM 翻转、帧边界和初始化时序</td><td>不要先改字体或刷新频率</td></tr></tbody></table></div><div class="callout"><strong>工程边界：</strong>当前 0～600 kPa 是标定有效范围；范围外代码可以按首尾模型外推，但会加 <code>overrange</code> 状态。显示 6 位小数只是显示能力，最终精度仍由传感器、参考、噪声、标定点和温度补偿共同决定。</div></section>
+      <section id="sources" data-search="源码 文件 手册 参考 PPT"><div class="section-head"><span class="section-number">附录</span><h2>建议的新手阅读入口</h2></div><div class="band"><div class="grid-2"><div><h3>先读这几个函数</h3><ul><li><code>AD7124_Init</code>、<code>AD7124_MultiChannel_Init</code></li><li><code>AD7124_SPI_Read_AD_With_Status</code></li><li><code>ApplySignalFilterSample</code></li><li><code>CalibrationTable_Transform</code></li><li><code>PT100_TemperatureFromAdcCode</code></li><li><code>USART1_Print_Pressure_Frame</code></li></ul></div><div><h3>再对照这几份资料</h3><ul><li>AD7124 数据手册：寄存器地址、通道 mux、setup、filter 位域。</li><li>LS027B7DH01 规格书：Memory LCD 的 SPI 帧和 EXTCOM。</li><li>参考 PPT：硬件连接、项目背景和检定表格的视觉表达。</li><li>当前工程：<code>User/main.c</code>、<code>Hardware/AD7124.c</code>、<code>System/myUsart.c</code>。</li></ul></div></div></div></section>
+    </main>
+  </div>
+  <footer class="footer"><div class="footer-inner"><div>数字压力表工程技术介绍 · 新手版<br><span class="muted">内容按当前固件实现整理，精度结论应以实际标定和检定数据为准。</span></div><div><img src="数字压力表工程技术介绍_assets/const-logo.png" alt="ConST"><img src="数字压力表工程技术介绍_assets/school-logo.png" alt="中国计量大学"></div></div></footer>
+  <script>
+    const search = document.getElementById('search');
+    const sections = [...document.querySelectorAll('main section')];
+    const links = [...document.querySelectorAll('.toc a')];
+    search.addEventListener('input', () => { const q = search.value.trim().toLowerCase(); sections.forEach(section => { const matches = !q || (section.dataset.search + ' ' + section.textContent).toLowerCase().includes(q); section.classList.toggle('hidden', !matches); }); });
+    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (!entry.isIntersecting) return; links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id)); }); }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
