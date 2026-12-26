@@ -4,7 +4,7 @@
 
 上位机通过 CP2102N（USB→TTL）与 STM32 双向通信：向下发 `START/STOP` 控制命令，向上收 4 位小数 kPa 压力帧；本机完成五页面触摸交互、0.5 s 统一刷新、七天自动回溯、十组手动记录、历史回放、U 盘离线导出，并通过局域网 HTTP + 二维码让手机浏览器直接查看实时压力。
 
-![显示页面](QT%E5%BC%80%E5%8F%91/QT_codex2_work/%E6%95%B0%E5%AD%97%E5%8E%8B%E5%8A%9B%E8%A1%A8%E4%B8%8A%E4%BD%8D%E6%9C%BA%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D_assets/display-page-annotated.png)
+![显示页面](QT%E5%BC%80%E5%8F%91/QT_main_work/%E6%95%B0%E5%AD%97%E5%8E%8B%E5%8A%9B%E8%A1%A8%E4%B8%8A%E4%BD%8D%E6%9C%BA%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D_assets/display-page-annotated.png)
 
 > 完整图文工程说明（含 12 张界面截图、协议细节、故障排查）：[`牛牛速通_数字压力表上位机工程技术介绍_v0.3.html`](牛牛速通_数字压力表上位机工程技术介绍_v0.3.html)（单文件，截图已内嵌，离线可看）
 
@@ -48,7 +48,7 @@ STM32 ◀──@C START/STOP── 用户点击 → 等 @A ACK → 才切换本�
 右侧页面栏在五页中位置完全固定，触摸任一按钮直接切换；网络与调试控件和日常测量分离，减少现场误操作。
 
 <p align="center">
-  <img src="QT%E5%BC%80%E5%8F%91/QT_codex2_work/%E6%95%B0%E5%AD%97%E5%8E%8B%E5%8A%9B%E8%A1%A8%E4%B8%8A%E4%BD%8D%E6%9C%BA%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D_assets/network-page-annotated.png" width="100%">
+  <img src="QT%E5%BC%80%E5%8F%91/QT_main_work/%E6%95%B0%E5%AD%97%E5%8E%8B%E5%8A%9B%E8%A1%A8%E4%B8%8A%E4%BD%8D%E6%9C%BA%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D_assets/network-page-annotated.png" width="100%">
 </p>
 
 ---
@@ -59,7 +59,7 @@ STM32 ◀──@C START/STOP── 用户点击 → 等 @A ACK → 才切换本�
 ├─ 牛牛速通_数字压力表上位机工程技术介绍_v0.3.html   ← 技术手册（24 章，12 张截图 base64 内嵌，单文件可分发）
 ├─ 数字压力表上位机工程技术介绍_assets_配图/          ← v0.2 时期的旧配图（备查，可删）
 └─ QT开发/
-   └─ QT_codex2_work/     ★ 唯一工程目录：完整源码 + 测试 + 资源 + 手册图源
+   └─ QT_main_work/     ★ 唯一工程目录：完整源码 + 测试 + 资源 + 手册图源
       ├─ 根目录           ← main.cpp、MainWindow、SerialManager、PressureProtocol、
       │                      三个 Widget、BootSplashWidget、input_simulate、PressureMonitor.pro
       ├─ ui/              ← 五页面与全部弹窗控件（量程、单位、虚拟键盘、回放、导出、二维码）
@@ -76,11 +76,11 @@ STM32 ◀──@C START/STOP── 用户点击 → 等 @A ACK → 才切换本�
       └─ start / stop / run_pressure_monitor.sh ← 树莓派启停脚本
 ```
 
-编译入口就是 `QT开发/QT_codex2_work/PressureMonitor.pro`，仓库内只有一个可编译工程。开发早期的迭代副本（`QT_test_work`、`QT_codex1_work`、`QT_codex1_remote`、`horizontal_preview`）、散落的界面截图与 `*.tar` 补丁包已于 2026-12-26 清理，仅保留最终版本。
+编译入口就是 `QT开发/QT_main_work/PressureMonitor.pro`，仓库内只有一个可编译工程。开发早期的迭代副本（`QT_test_work`、`QT_codex1_work`、`QT_codex1_remote`、`horizontal_preview`）、散落的界面截图与 `*.tar` 补丁包已于 2026-12-26 清理，仅保留最终版本。
 
 ---
 
-## 四、软件架构（`QT_codex2_work`）
+## 四、软件架构（`QT_main_work`）
 
 | 层次 | 文件 | 职责 |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ PressureMonitorExport/
 sudo apt install qtbase5-dev qtbase5-dev-tools qt5-qmake qtdeclarative5-dev \
                  libqt5serialport5-dev libqt5sql5-sqlite network-manager
 
-cd QT开发/QT_codex2_work
+cd QT开发/QT_main_work
 qmake PressureMonitor.pro
 make -j4
 
@@ -186,7 +186,7 @@ make -j4
 ## 九、测试
 
 ```bash
-cd QT开发/QT_codex2_work/tests
+cd QT开发/QT_main_work/tests
 ./run_pressure_protocol_control_test.sh     # 协议解析与 CRC 固定向量
 ./run_serial_control_integration_test.sh    # 用 socat 虚拟串口跑 START→ACK→STOP→ACK
 ./run_export_integration_test.sh            # 64 MiB 临时挂载点验证 U 盘导出
@@ -210,4 +210,4 @@ cd QT开发/QT_codex2_work/tests
 ## 十一、文档
 
 - 技术手册（推荐先看）：`牛牛速通_数字压力表上位机工程技术介绍_v0.3.html` —— 24 章，覆盖工程全貌、硬件接线、软件架构、开机动画、五页面、数据链路、单位与精度、清零与过载、趋势、串口自动识别、网络与在线查看、协议、ACK 事务、接收校验、自动/手动记录、回放、U 盘导出、模拟源、部署、联调测试、异常处理与工程边界，所有界面截图已内嵌。
-- 开发过程说明：`QT开发/QT_codex2_work/README.md`（英文，记录到“四页面 + 双向控制”阶段，页面数与单位数量以本 README 与实际代码为准）。
+- 开发过程说明：`QT开发/QT_main_work/README.md`（英文，记录到“四页面 + 双向控制”阶段，页面数与单位数量以本 README 与实际代码为准）。

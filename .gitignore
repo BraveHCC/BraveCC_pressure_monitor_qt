@@ -25,7 +25,7 @@ QT开发/QT_codex1_remote/PressureMonitor
 *.err
 
 # ---- 文档渲染中间产物（可由脚本重新生成）----
-QT开发/QT_codex2_work/test_artifacts/manual_v03/visual_check/
+QT开发/QT_main_work/test_artifacts/manual_v03/visual_check/
 
 # ---- 备份、编辑器与系统文件 ----
 *.bak
