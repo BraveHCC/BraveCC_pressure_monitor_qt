@@ -56,18 +56,27 @@ STM32 ◀──@C START/STOP── 用户点击 → 等 @A ACK → 才切换本�
 ## 三、仓库结构
 
 ```text
-├─ 牛牛速通_数字压力表上位机工程技术介绍_v0.3.html   ← 技术手册（截图 base64 内嵌，单文件可分发）
-├─ 数字压力表上位机工程技术介绍_assets_配图/          ← v0.2 时期的界面配图
+├─ 牛牛速通_数字压力表上位机工程技术介绍_v0.3.html   ← 技术手册（24 章，12 张截图 base64 内嵌，单文件可分发）
+├─ 数字压力表上位机工程技术介绍_assets_配图/          ← v0.2 时期的旧配图（备查，可删）
 └─ QT开发/
-   ├─ QT_test_work/        最早原型（7-15）：单页面数显 + 压力条 + 趋势雏形
-   ├─ QT_codex1_remote/    树莓派远程调试副本（含编译产物，仅作历史留存）
-   ├─ QT_codex1_work/      第一轮迭代（7-16）：分页面导航、记录与数据库初版、虚拟键盘
-   ├─ QT_codex2_work/      ★ 当前主线：五页面 + 网络在线查看 + 记录/回放/导出 + 开机动画 + 自动化测试
-   ├─ horizontal_preview/  横屏布局渲染预览
-   └─ *.png / *.tar        界面迭代截图与阶段性补丁包（`.tar` 不入库）
+   └─ QT_codex2_work/     ★ 唯一工程目录：完整源码 + 测试 + 资源 + 手册图源
+      ├─ 根目录           ← main.cpp、MainWindow、SerialManager、PressureProtocol、
+      │                      三个 Widget、BootSplashWidget、input_simulate、PressureMonitor.pro
+      ├─ ui/              ← 五页面与全部弹窗控件（量程、单位、虚拟键盘、回放、导出、二维码）
+      ├─ recording/       ← 记录器、SQLite 读写、自动回溯目录清单
+      ├─ export/          ← U 盘检测、手动槽位导出、自动记录导出
+      ├─ network/ web/    ← nmcli WiFi 管理、本地 HTTP 服务与 JSON API
+      ├─ third_party/qrcodegen/   ← 离线二维码生成（Project Nayuki, MIT）
+      ├─ tests/           ← 协议、串口控制、导出、网络、Web、UI 布局用例（24 个文件）
+      ├─ resources/       ← .qrc 与开机动画 H/L/s.jpg（编译进程序）
+      ├─ 数字压力表上位机工程技术介绍_assets/  ← 手册截图源（22 张，README 与手册脚本引用）
+      ├─ test_artifacts/manual_v03/            ← 手册生成脚本与抓图源 capture_src/
+      ├─ reference_stm32_manual.html           ← STM32 侧参考资料
+      ├─ README.md                             ← 开发过程说明（英文，页面数/单位数以本 README 为准）
+      └─ start / stop / run_pressure_monitor.sh ← 树莓派启停脚本
 ```
 
-**克隆后请直接以 `QT开发/QT_codex2_work/` 为准**，其余目录是开发过程的历史快照，仅用于对照演进；四个副本的 `PressureMonitor.pro` 互相独立，不要混编。
+编译入口就是 `QT开发/QT_codex2_work/PressureMonitor.pro`，仓库内只有一个可编译工程。开发早期的迭代副本（`QT_test_work`、`QT_codex1_work`、`QT_codex1_remote`、`horizontal_preview`）、散落的界面截图与 `*.tar` 补丁包已于 2026-12-26 清理，仅保留最终版本。
 
 ---
 
